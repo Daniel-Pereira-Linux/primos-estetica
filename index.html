@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primos Estética | Lavagem de carro e moto com leva e traz</title>
+  <meta name="description" content="Primos Estética: lavagem de carro e moto. Buscamos e devolvemos seu veículo aos sábados e domingos, das 8h às 15h.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Primos Estética · Lava-jato de carro e moto">
+  <meta property="og:description" content="Buscamos seu veículo sábado e domingo, das 8h às 15h. Carro a partir de R$ 60, moto a partir de R$ 30.">
+  <meta property="og:image" content="img/logo-512.jpg">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="travado">
+
+  <!-- Tela de partida: some sozinha se o navegador deixar o som tocar -->
+  <div id="partida" class="partida" aria-hidden="false">
+    <div class="partida-farol"></div>
+    <img src="img/logo-512.jpg" alt="Primos Estética" class="partida-logo">
+    <button id="btn-partida" class="btn-start" type="button" aria-label="Dar a partida e entrar no site">
+      <span class="btn-start-anel"></span>
+      <span class="btn-start-txt"><small>ENGINE</small>START<small>STOP</small></span>
+    </button>
+    <p class="partida-dica">Toque para dar a partida 🔊</p>
+  </div>
+
+  <audio id="som-motor" src="audio/motor.mp3" preload="auto" autoplay></audio>
+
+  <header class="topo">
+    <a href="#inicio" class="topo-marca"><img src="img/logo-512.jpg" alt=""><span>PRIMOS <em>ESTÉTICA</em></span></a>
+    <nav class="topo-menu" id="menu">
+      <a href="#como">Como funciona</a>
+      <a href="#planos">Planos</a>
+      <a href="#horarios">Horários</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="btn-som" class="btn-som" type="button" aria-label="Tocar o ronco do motor" title="Acelerar de novo">🔊</button>
+    <button id="btn-menu" class="btn-menu" type="button" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section id="inicio" class="hero">
+      <div class="hero-luzes"><span></span><span></span><span></span></div>
+      <canvas id="gotas" class="hero-gotas" aria-hidden="true"></canvas>
+      <div class="hero-conteudo">
+        <p class="selo">🚗 Carro &nbsp;·&nbsp; 🏍️ Moto &nbsp;·&nbsp; Leva e traz</p>
+        <h1 class="hero-titulo">
+          <span class="linha">SEU CARRO</span>
+          <span class="linha vermelho">BRILHANDO</span>
+          <span class="linha">SEM VOCÊ SAIR DE CASA</span>
+        </h1>
+        <p class="hero-sub">A gente <strong>busca seu veículo</strong>, lava com capricho e devolve na sua porta.
+          <br>Todo <strong>sábado e domingo, das 8h às 15h</strong>.</p>
+        <div class="hero-botoes">
+          <a href="#agendar" class="btn btn-vermelho">Agendar lavagem</a>
+          <a href="#planos" class="btn btn-contorno">Ver preços</a>
+        </div>
+        <div class="hero-numeros">
+          <div><strong>R$ 30</strong><span>moto a partir de</span></div>
+          <div><strong>R$ 60</strong><span>carro a partir de</span></div>
+          <div><strong>0 km</strong><span>pra você rodar</span></div>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <div class="hero-logo-brilho"></div>
+        <img src="img/logo.jpg" alt="Logo Primos Estética">
+      </div>
+    </section>
+
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa-trilho">
+        <span>LAVAGEM COMPLETA</span><b>✦</b><span>BUSCAMOS SEU VEÍCULO</span><b>✦</b><span>CARRO E MOTO</span><b>✦</b><span>SÁBADO E DOMINGO</span><b>✦</b><span>8H ÀS 15H</span><b>✦</b>
+        <span>LAVAGEM COMPLETA</span><b>✦</b><span>BUSCAMOS SEU VEÍCULO</span><b>✦</b><span>CARRO E MOTO</span><b>✦</b><span>SÁBADO E DOMINGO</span><b>✦</b><span>8H ÀS 15H</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como" class="secao">
+      <h2 class="titulo-secao"><small>Simples assim</small>COMO FUNCIONA</h2>
+      <div class="passos">
+        <article class="passo revelar">
+          <div class="passo-num">01</div>
+          <div class="passo-icone">📲</div>
+          <h3>Chama no Zap</h3>
+          <p>Escolhe o plano, o dia (sábado ou domingo) e manda o endereço.</p>
+        </article>
+        <article class="passo revelar">
+          <div class="passo-num">02</div>
+          <div class="passo-icone">🛻</div>
+          <h3>A gente busca</h3>
+          <p>Passamos aí no horário combinado, entre 8h e 15h, e levamos seu veículo.</p>
+        </article>
+        <article class="passo revelar">
+          <div class="passo-num">03</div>
+          <div class="passo-icone">✨</div>
+          <h3>Volta brilhando</h3>
+          <p>Lavado, cheiroso e entregue na sua porta. Você nem precisou sair de casa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos" class="secao secao-escura">
+      <h2 class="titulo-secao"><small>Preço justo</small>NOSSOS PLANOS</h2>
+
+      <div class="seletor" role="tablist" aria-label="Tipo de veículo">
+        <button class="seletor-btn ativo" data-tipo="carro" role="tab" aria-selected="true">🚗 Carro</button>
+        <button class="seletor-btn" data-tipo="moto" role="tab" aria-selected="false">🏍️ Moto</button>
+        <span class="seletor-fundo"></span>
+      </div>
+
+      <div class="planos" data-mostrar="carro">
+        <!-- CARRO -->
+        <article class="plano revelar" data-tipo="carro">
+          <h3>Simples</h3>
+          <p class="plano-desc">O banho caprichado do dia a dia.</p>
+          <div class="preco"><span>R$</span>60</div>
+          <ul>
+            <li>Lavagem externa completa</li>
+            <li>Aspiração dos bancos e tapetes</li>
+            <li>Limpeza dos vidros</li>
+            <li>Pretinho nos pneus</li>
+            <li>Busca e entrega grátis</li>
+          </ul>
+          <a href="#agendar" class="btn btn-contorno" data-plano="Carro Simples (R$ 60)">Quero esse</a>
+        </article>
+        <article class="plano plano-top revelar" data-tipo="carro">
+          <div class="plano-tag">MAIS PEDIDO</div>
+          <h3>Premium</h3>
+          <p class="plano-desc">Pra sair parecendo de concessionária.</p>
+          <div class="preco"><span>R$</span>80</div>
+          <ul>
+            <li><strong>Tudo do Simples, mais:</strong></li>
+            <li>Cera protetora com brilho</li>
+            <li>Limpeza interna detalhada</li>
+            <li>Painel e plásticos hidratados</li>
+            <li>Rodas limpas no detalhe</li>
+            <li>Aromatização</li>
+          </ul>
+          <a href="#agendar" class="btn btn-vermelho" data-plano="Carro Premium (R$ 80)">Quero esse</a>
+        </article>
+
+        <!-- MOTO -->
+        <article class="plano revelar" data-tipo="moto">
+          <h3>Simples</h3>
+          <p class="plano-desc">Moto limpa e pronta pra rodar.</p>
+          <div class="preco"><span>R$</span>30</div>
+          <ul>
+            <li>Lavagem completa</li>
+            <li>Secagem</li>
+            <li>Limpeza das rodas</li>
+            <li>Pretinho nos pneus</li>
+            <li>Busca e entrega grátis</li>
+          </ul>
+          <a href="#agendar" class="btn btn-contorno" data-plano="Moto Simples (R$ 30)">Quero esse</a>
+        </article>
+        <article class="plano plano-top revelar" data-tipo="moto">
+          <div class="plano-tag">MAIS PEDIDO</div>
+          <h3>Premium</h3>
+          <p class="plano-desc">Brilho de moto zero.</p>
+          <div class="preco"><span>R$</span>40</div>
+          <ul>
+            <li><strong>Tudo do Simples, mais:</strong></li>
+            <li>Cera protetora com brilho</li>
+            <li>Limpeza detalhada do motor</li>
+            <li>Plásticos e banco hidratados</li>
+            <li>Cromados polidos</li>
+          </ul>
+          <a href="#agendar" class="btn btn-vermelho" data-plano="Moto Premium (R$ 40)">Quero esse</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- HORÁRIOS -->
+    <section id="horarios" class="secao">
+      <h2 class="titulo-secao"><small>Fim de semana é com a gente</small>DIAS E HORÁRIOS</h2>
+      <p id="status" class="status"></p>
+      <div class="dias">
+        <article class="dia revelar">
+          <div class="dia-nome">SÁBADO</div>
+          <div class="dia-data" id="data-sab"></div>
+          <div class="dia-hora">08:00 <span>→</span> 15:00</div>
+          <p>Buscamos seu veículo</p>
+        </article>
+        <article class="dia revelar">
+          <div class="dia-nome">DOMINGO</div>
+          <div class="dia-data" id="data-dom"></div>
+          <div class="dia-hora">08:00 <span>→</span> 15:00</div>
+          <p>Buscamos seu veículo</p>
+        </article>
+      </div>
+      <p class="aviso">De segunda a sexta não fazemos lavagens. Mas pode chamar no Zap pra já deixar marcado!</p>
+    </section>
+
+    <!-- AGENDAR -->
+    <section id="agendar" class="secao secao-escura">
+      <h2 class="titulo-secao"><small>Leva 30 segundos</small>AGENDE PELO WHATSAPP</h2>
+      <form id="form-agenda" class="form">
+        <label>Seu nome
+          <input name="nome" required placeholder="Ex.: João" autocomplete="name">
+        </label>
+        <label>Plano
+          <select name="plano" required>
+            <option value="Carro Simples (R$ 60)">🚗 Carro Simples · R$ 60</option>
+            <option value="Carro Premium (R$ 80)">🚗 Carro Premium · R$ 80</option>
+            <option value="Moto Simples (R$ 30)">🏍️ Moto Simples · R$ 30</option>
+            <option value="Moto Premium (R$ 40)">🏍️ Moto Premium · R$ 40</option>
+          </select>
+        </label>
+        <label>Dia
+          <select name="dia" id="sel-dia" required></select>
+        </label>
+        <label>Horário pra buscar
+          <select name="hora" required>
+            <option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option>
+            <option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option>
+          </select>
+        </label>
+        <label class="largo">Endereço pra buscar o veículo
+          <input name="endereco" required placeholder="Rua, número, bairro" autocomplete="street-address">
+        </label>
+        <label class="largo">Modelo / placa (opcional)
+          <input name="veiculo" placeholder="Ex.: Onix prata, Fan 160 preta">
+        </label>
+        <fieldset class="largo enviar-para">
+          <legend>Mandar para</legend>
+          <label><input type="radio" name="zap" value="5583933003583" checked> (83) 93300-3583</label>
+          <label><input type="radio" name="zap" value="558393272048"> (83) 9327-2048</label>
+        </fieldset>
+        <button type="submit" class="btn btn-vermelho largo">Enviar pelo WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="secao">
+      <h2 class="titulo-secao"><small>Fala com os primos</small>CONTATO</h2>
+      <div class="contatos">
+        <article class="contato revelar">
+          <div class="contato-icone">📞</div>
+          <div class="contato-num">(83) 93300-3583</div>
+          <div class="contato-botoes">
+            <a class="btn btn-zap" href="https://wa.me/5583933003583?text=Ol%C3%A1%2C%20Primos%20Est%C3%A9tica!%20Quero%20agendar%20uma%20lavagem." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-contorno" href="tel:+5583933003583">Ligar</a>
+          </div>
+        </article>
+        <article class="contato revelar">
+          <div class="contato-icone">📞</div>
+          <div class="contato-num">(83) 9327-2048</div>
+          <div class="contato-botoes">
+            <a class="btn btn-zap" href="https://wa.me/558393272048?text=Ol%C3%A1%2C%20Primos%20Est%C3%A9tica!%20Quero%20agendar%20uma%20lavagem." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-contorno" href="tel:+558393272048">Ligar</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img src="img/logo-512.jpg" alt="">
+    <p><strong>PRIMOS ESTÉTICA</strong> · Lavagem de carro e moto com leva e traz</p>
+    <p>Sábado e domingo · 8h às 15h</p>
+    <p class="copy">© <span id="ano"></span> Primos Estética</p>
+  </footer>
+
+  <a class="zap-flutuante" href="https://wa.me/5583933003583?text=Ol%C3%A1%2C%20Primos%20Est%C3%A9tica!%20Quero%20agendar%20uma%20lavagem." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.9 1.5 6 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
