@@ -20,6 +20,34 @@
   <!-- Tela de partida: some sozinha se o navegador deixar o som tocar -->
   <div id="partida" class="partida" aria-hidden="false">
     <div class="partida-farol"></div>
+    <div class="riscos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="carro-corrida" aria-hidden="true">
+      <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lataria" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff3b30"/><stop offset=".55" stop-color="#c40000"/><stop offset="1" stop-color="#4a0000"/>
+          </linearGradient>
+          <linearGradient id="fogo" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#7ad7ff"/><stop offset=".6" stop-color="#2a6bff"/><stop offset="1" stop-color="#2a6bff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="neon"><stop offset="0" stop-color="#ff1a1a" stop-opacity=".9"/><stop offset="1" stop-color="#ff1a1a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="210" cy="112" rx="200" ry="14" fill="url(#neon)"/>
+        <path class="nitro" d="M44 86 L-60 80 L-20 88 L-70 94 L44 94 Z" fill="url(#fogo)"/>
+        <path d="M40 58 L70 56 L72 50 L26 50 L24 56 Z" fill="#111"/>
+        <path d="M48 58 L52 70 M64 57 L66 70" stroke="#111" stroke-width="5"/>
+        <path d="M30 98 L36 72 L110 64 L170 38 Q210 30 262 34 L322 60 L384 66 Q404 70 404 88 L398 98 Z" fill="url(#lataria)"/>
+        <path d="M178 44 Q212 37 258 40 L300 62 L156 64 Z" fill="#0c0c0c"/>
+        <path d="M228 39 L232 63" stroke="#c40000" stroke-width="4"/>
+        <path d="M44 84 L392 78" stroke="#fff" stroke-width="3" opacity=".85"/>
+        <path d="M60 90 L380 85" stroke="#fff" stroke-width="1.5" opacity=".5"/>
+        <path d="M384 70 L404 76 L402 82 L382 78 Z" fill="#fff"/>
+        <path d="M32 74 L44 72 L44 80 L32 82 Z" fill="#ff6b63"/>
+        <g class="roda"><circle cx="105" cy="98" r="25" fill="#0a0a0a"/><circle cx="105" cy="98" r="14" fill="#bbb"/><path d="M105 84 V112 M91 98 H119 M95 88 L115 108 M115 88 L95 108" stroke="#555" stroke-width="3"/></g>
+        <g class="roda"><circle cx="330" cy="98" r="25" fill="#0a0a0a"/><circle cx="330" cy="98" r="14" fill="#bbb"/><path d="M330 84 V112 M316 98 H344 M320 88 L340 108 M340 88 L320 108" stroke="#555" stroke-width="3"/></g>
+      </svg>
+      <div class="fumaca"></div>
+    </div>
     <img src="img/logo-512.jpg" alt="Primos Estética" class="partida-logo">
     <button id="btn-partida" class="btn-start" type="button" aria-label="Dar a partida e entrar no site">
       <span class="btn-start-anel"></span>
@@ -28,7 +56,7 @@
     <p class="partida-dica">Toque para dar a partida 🔊</p>
   </div>
 
-  <audio id="som-motor" src="audio/motor.mp3" preload="auto" autoplay></audio>
+  <audio id="musica" src="audio/musica.mp3" preload="auto" loop></audio>
 
   <header class="topo">
     <a href="#inicio" class="topo-marca"><img src="img/logo-512.jpg" alt=""><span>PRIMOS <em>ESTÉTICA</em></span></a>
@@ -39,7 +67,7 @@
       <a href="#agendar">Agendar</a>
       <a href="#contato">Contato</a>
     </nav>
-    <button id="btn-som" class="btn-som" type="button" aria-label="Tocar o ronco do motor" title="Acelerar de novo">🔊</button>
+    <button id="btn-som" class="btn-som" type="button" aria-label="Pausar a música" title="Pausar / tocar a música">🔊</button>
     <button id="btn-menu" class="btn-menu" type="button" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   </header>
 

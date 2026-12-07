@@ -1,40 +1,60 @@
 // ===== Primos Estética =====
-const somMotor = document.getElementById('som-motor');
+const musica = document.getElementById('musica');
 const telaPartida = document.getElementById('partida');
+const btnSom = document.getElementById('btn-som');
 let ligado = false;
+const VOLUME_MUSICA = 0.6;
 
-// Liga o site: ronco do motor, farol piscando e a tela de partida sumindo
+// Música sobe devagar até o volume normal
+function tocarMusica() {
+  musica.volume = 0;
+  musica.play().catch(() => {});
+  let v = 0;
+  const subir = setInterval(() => {
+    v = Math.min(VOLUME_MUSICA, v + 0.1);
+    musica.volume = v;
+    if (v >= VOLUME_MUSICA) clearInterval(subir);
+  }, 80);
+}
+
+// Liga o site: música começa já e o carro atravessa a tela
 function darPartida() {
   if (ligado) return;
   ligado = true;
-  somMotor.currentTime = 0;
-  somMotor.volume = 0.9;
-  somMotor.play().catch(() => {});
+  musica.currentTime = 0;
+  tocarMusica();
   telaPartida.classList.add('ligando');
-  if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+  if (navigator.vibrate) navigator.vibrate([60, 40, 200]);
   setTimeout(() => {
     telaPartida.classList.add('sumir');
     telaPartida.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('travado');
     document.body.classList.add('ligado');
-  }, 1300);
+  }, 2300);
 }
 
-// 1) Tenta tocar sozinho assim que abre
-somMotor.volume = 0.9;
-const tentativa = somMotor.play();
+// 1) Tenta tocar sozinho assim que abre (alguns navegadores deixam)
+musica.volume = VOLUME_MUSICA;
+const tentativa = musica.play();
 if (tentativa) {
-  tentativa.then(() => { ligado = false; darPartida(); })
+  tentativa.then(() => { musica.pause(); darPartida(); })
            .catch(() => { /* navegador bloqueou: espera o primeiro toque */ });
 }
-// 2) Se o navegador bloquear o som automático, qualquer toque/tecla dá a partida
+// 2) Se bloquear, qualquer toque/tecla dá a partida
 ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
   window.addEventListener(ev, darPartida, { once: true, passive: true }));
 
-// Botão de som no topo: acelera de novo
-document.getElementById('btn-som').addEventListener('click', () => {
-  somMotor.currentTime = 0;
-  somMotor.play();
+// Botão de som no topo: pausa / volta a música
+btnSom.addEventListener('click', () => {
+  if (musica.paused) {
+    tocarMusica();
+    btnSom.textContent = '🔊';
+    btnSom.setAttribute('aria-label', 'Pausar a música');
+  } else {
+    musica.pause();
+    btnSom.textContent = '🔇';
+    btnSom.setAttribute('aria-label', 'Tocar a música');
+  }
 });
 
 // ===== Menu do celular =====

@@ -201,3 +201,32 @@ body.ligado .hero-logo img{animation:entrarLogo 1s cubic-bezier(.2,.8,.2,1),flut
   .secao{padding:80px 5vw}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revelar,.hero-titulo .linha{opacity:1;transform:none}}
+
+/* ---------- CARRO ATRAVESSANDO A TELA NA PARTIDA ---------- */
+.carro-corrida{--w:min(86vw,620px);position:absolute;bottom:14%;left:-120vw;width:var(--w);z-index:3;pointer-events:none}
+.carro-corrida svg{width:100%;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,30,30,.55))}
+.carro-corrida .roda{transform-box:fill-box;transform-origin:center}
+.carro-corrida .nitro{opacity:0;transform-box:fill-box;transform-origin:right center}
+.fumaca{position:absolute;left:-30%;bottom:-6%;width:60%;height:40%;border-radius:50%;background:radial-gradient(rgba(220,220,220,.55),transparent 70%);filter:blur(14px);opacity:0}
+.partida.ligando .carro-corrida{animation:correr 2.3s cubic-bezier(.5,0,.3,1) forwards}
+.partida.ligando .roda{animation:girar .12s linear infinite}
+.partida.ligando .nitro{animation:nitro 2.3s forwards}
+.partida.ligando .fumaca{animation:fumaca 2.3s forwards}
+.partida.ligando .partida-logo,.partida.ligando .btn-start,.partida.ligando .partida-dica{animation:sairDeCena .6s .15s forwards}
+.riscos{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none}
+.riscos i{position:absolute;height:3px;width:45vw;right:-50vw;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9));border-radius:3px}
+.riscos i:nth-child(1){top:18%}.riscos i:nth-child(2){top:32%;animation-delay:.1s!important}.riscos i:nth-child(3){top:47%;animation-delay:.25s!important}
+.riscos i:nth-child(4){top:61%;animation-delay:.05s!important}.riscos i:nth-child(5){top:76%;animation-delay:.18s!important}.riscos i:nth-child(6){top:90%;animation-delay:.3s!important}
+.partida.ligando .riscos{animation:aparecerRiscos 2.3s forwards}
+.partida.ligando .riscos i{animation:risco .35s linear infinite}
+@keyframes correr{
+  0%{left:-120vw;transform:skewX(0)}
+  35%{left:calc(50% - var(--w)/2);transform:skewX(-6deg)}
+  42%{left:calc(50% - var(--w)/2 + 10px);transform:skewX(4deg) translateY(2px)}
+  60%{left:calc(50% - var(--w)/2);transform:skewX(0) translateY(-2px)}
+  100%{left:140vw;transform:skewX(-14deg)}}
+@keyframes nitro{0%,58%{opacity:0;transform:scaleX(.2)}64%{opacity:1;transform:scaleX(1.4)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes fumaca{0%,35%{opacity:0}45%{opacity:.9;transform:scale(1)}80%{opacity:.5;transform:scale(2.2) translateX(-40%)}100%{opacity:0;transform:scale(3) translateX(-80%)}}
+@keyframes aparecerRiscos{0%,55%{opacity:0}65%,90%{opacity:1}100%{opacity:0}}
+@keyframes risco{from{right:-50vw}to{right:110vw}}
+@keyframes sairDeCena{to{opacity:0;transform:scale(.7)}}
